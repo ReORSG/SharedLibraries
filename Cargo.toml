@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["common-types", "protocol", "auth-common"]
+members = ["common-types", "protocol", "auth-common", "server-common"]
 
 [workspace.package]
 version = "0.1.0"
