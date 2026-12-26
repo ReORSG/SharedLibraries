@@ -1,0 +1,39 @@
+name: Shared Rust checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - run: cargo +stable test --locked --workspace
+      - run: cargo +stable test --locked -p protocol --no-default-features
+      - run: cargo +stable build --locked --workspace
+      - run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo +stable fmt --all --check
+
+  wasm:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_BUILD_TARGET: wasm32-unknown-unknown
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component clippy --target wasm32-unknown-unknown
+      - name: Check client runtime dependencies
+        shell: bash
+        run: |
+          tree=$(cargo +stable tree --locked --target "$CARGO_BUILD_TARGET" -p common-types -p protocol --edges normal --prefix none)
+          echo "$tree"
+          if grep -Eq '^(auth-common|server-common|jsonwebtoken|rustls|tokio|axum|reqwest|sqlx) ' <<< "$tree"; then
+            exit 1
+          fi
+      - run: cargo +stable build --locked -p common-types -p protocol
+      - run: cargo +stable build --locked -p protocol --no-default-features
+      - run: cargo +stable clippy --locked -p common-types -p protocol --all-targets -- -D warnings
