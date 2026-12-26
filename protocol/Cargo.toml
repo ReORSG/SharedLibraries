@@ -11,9 +11,11 @@ master = []
 replay = []
 private-api = ["master", "replay"]
 notifications = []
+client-json = ["dep:serde"]
 
 [dependencies]
 prost = "0.14"
+serde = { version = "1", features = ["derive"], optional = true }
 
 [build-dependencies]
 prost-build = "0.14"

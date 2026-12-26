@@ -1,6 +1,9 @@
 //! Generated wire types only. Disable default features for a public API only client.
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "client-json")]
+mod client_json;
+
 pub mod public_api {
     include!(concat!(env!("OUT_DIR"), "/game.publicapi.rs"));
 }

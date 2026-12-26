@@ -11,10 +11,11 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
-      - run: cargo +stable test --locked --workspace
+      - run: cargo +stable test --locked --workspace --all-features
       - run: cargo +stable test --locked -p protocol --no-default-features
-      - run: cargo +stable build --locked --workspace
-      - run: cargo +stable clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo +stable test --locked -p protocol --no-default-features --features notifications
+      - run: cargo +stable build --locked --workspace --all-features
+      - run: cargo +stable clippy --locked --workspace --all-features --all-targets -- -D warnings
       - run: cargo +stable fmt --all --check
 
   wasm:
@@ -35,5 +36,5 @@ jobs:
             exit 1
           fi
       - run: cargo +stable build --locked -p common-types -p protocol
-      - run: cargo +stable build --locked -p protocol --no-default-features
+      - run: cargo +stable build --locked -p protocol --no-default-features --features client-json
       - run: cargo +stable clippy --locked -p common-types -p protocol --all-targets -- -D warnings
