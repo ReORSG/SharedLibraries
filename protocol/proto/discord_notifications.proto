@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package game.notifications;
+
+// POST /v1/discord/NotifyOperations. The authenticated peer determines the sender.
+enum OperationsEvent {
+  OPERATIONS_EVENT_UNSPECIFIED = 0;
+  PRELOAD_FAILED = 1;
+  NO_CANDIDATES = 2;
+  SCALING_FAILED = 3;
+  FINAL_RESULT_FAILED = 4;
+  PROCESSING_FINISHED = 5;
+}
+
+message NotifyOperationsRequest {
+  OperationsEvent event = 1;
+  // Required and nonzero only for PRELOAD_FAILED and FINAL_RESULT_FAILED.
+  uint64 guild_battle_id = 2;
+}
+
+message NotifyOperationsResponse {}

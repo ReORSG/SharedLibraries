@@ -9,6 +9,8 @@ publish.workspace = true
 default = ["master", "replay"]
 master = []
 replay = []
+private-api = ["master", "replay"]
+notifications = []
 
 [dependencies]
 prost = "0.14"
