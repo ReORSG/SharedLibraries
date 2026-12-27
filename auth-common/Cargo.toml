@@ -1,0 +1,17 @@
+[package]
+name = "auth-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+common-types.workspace = true
+ed25519-dalek = { version = "2", features = ["pkcs8"] }
+jsonwebtoken = { version = "10", default-features = false, features = ["rust_crypto"] }
+serde = { version = "1", features = ["derive"] }
+uuid = "1"
+
+[dev-dependencies]
+getrandom = "0.3"
+serde_json = "1"
